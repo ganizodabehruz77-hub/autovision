@@ -6,7 +6,7 @@ import CarModel from "./CarModel.jsx";
 import SceneEnvironment from "./Environments.jsx";
 import { interiorCamera } from "./bodySpecs.js";
 
-const EXTERIOR = { position: [6.2, 2.4, 6.2], target: [0, 0.6, 0] };
+const EXTERIOR = { position: [6.2, 2.4, 6.2], target: [0, 0.6, 0], fov: 40 };
 
 // Плавный перелёт камеры между внешним видом и салоном.
 function CameraRig({ view, bodyType }) {
@@ -18,6 +18,7 @@ function CameraRig({ view, bodyType }) {
     goal.current = {
       position: new THREE.Vector3(...preset.position),
       target: new THREE.Vector3(...preset.target),
+      fov: preset.fov,
     };
   }, [view, bodyType]);
 
@@ -26,8 +27,14 @@ function CameraRig({ view, bodyType }) {
     const k = 1 - Math.pow(0.001, dt);
     camera.position.lerp(goal.current.position, k);
     controls.target.lerp(goal.current.target, k);
+    camera.fov += (goal.current.fov - camera.fov) * k;
+    camera.updateProjectionMatrix();
     controls.update();
-    if (camera.position.distanceTo(goal.current.position) < 0.01) goal.current = null;
+    if (camera.position.distanceTo(goal.current.position) < 0.01 && Math.abs(camera.fov - goal.current.fov) < 0.1) {
+      camera.fov = goal.current.fov;
+      camera.updateProjectionMatrix();
+      goal.current = null;
+    }
   });
   return null;
 }

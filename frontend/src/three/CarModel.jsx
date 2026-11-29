@@ -6,11 +6,12 @@ import { ARCH_RADIUS, BODY_SPECS, topAt, wheelRadius } from "./bodySpecs.js";
 
 const BEVEL = 0.05;
 const glassMat = new THREE.MeshPhysicalMaterial({
-  color: "#0d141c",
-  metalness: 0.2,
-  roughness: 0.05,
+  color: "#1b2733",
+  metalness: 0.4,
+  roughness: 0.04,
+  envMapIntensity: 2.5,
   transparent: true,
-  opacity: 0.42,
+  opacity: 0.78,
   side: THREE.DoubleSide,
   depthWrite: false,
 });
@@ -261,11 +262,11 @@ export default function CarModel({
         </mesh>
       </group>
       {/* Подкапотное пространство (видно при открытом капоте) */}
-      <mesh position={[hood.x0 + hood.len / 2, hood.y0 - 0.02, 0]}>
+      <mesh position={[hood.x0 + hood.len / 2, hood.y0 - s.hoodDrop - 0.08, 0]}>
         <boxGeometry args={[hood.len * 0.8, 0.02, s.W * 0.7]} />
         <meshStandardMaterial color="#26282c" metalness={0.6} roughness={0.5} />
       </mesh>
-      <mesh position={[hood.x0 + hood.len * 0.45, hood.y0 + 0.02, 0]} material={chromeMat}>
+      <mesh position={[hood.x0 + hood.len * 0.45, hood.y0 - s.hoodDrop - 0.05, 0]} material={chromeMat}>
         <boxGeometry args={[hood.len * 0.4, 0.05, s.W * 0.35]} />
       </mesh>
 
@@ -340,11 +341,11 @@ export default function CarModel({
         </mesh>
         <group position={[-0.24, 0.16, -0.36]} rotation={[0, Math.PI / 2, 0.35]}>
           <mesh rotation={[0, 0, 0]}>
-            <torusGeometry args={[0.17, 0.018, 10, 32]} />
+            <torusGeometry args={[0.15, 0.016, 10, 32]} />
             <meshStandardMaterial color="#1a1a1a" roughness={0.5} />
           </mesh>
           <mesh>
-            <boxGeometry args={[0.32, 0.03, 0.02]} />
+            <boxGeometry args={[0.28, 0.025, 0.015]} />
             <meshStandardMaterial color={accentColor} />
           </mesh>
         </group>

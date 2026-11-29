@@ -52,13 +52,6 @@ function Showroom({ lite }) {
         <ringGeometry args={[4.15, 4.25, 96]} />
         <meshBasicMaterial color="#ff5a36" toneMapped={false} />
       </mesh>
-      {/* Световые панели на стенах */}
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 12, 3, 0]} rotation={[0, -s * Math.PI / 2, 0]}>
-          <planeGeometry args={[14, 0.15]} />
-          <meshBasicMaterial color="#ffffff" toneMapped={false} />
-        </mesh>
-      ))}
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[10, 3, 1]} />
         <Lightformer form="rect" intensity={1.5} position={[-6, 2, 0]} rotation-y={Math.PI / 2} scale={[12, 1, 1]} />

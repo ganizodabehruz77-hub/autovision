@@ -6,6 +6,6 @@ RUN npm ci || npm install
 COPY . .
 RUN npm run build
 
-FROM alpine:3.20
+FROM node:22-alpine
 COPY --from=build /app/dist /app/dist
 CMD ["sh", "-c", "find /dist -mindepth 1 -delete && cp -r /app/dist/. /dist/ && echo 'frontend build copied'"]

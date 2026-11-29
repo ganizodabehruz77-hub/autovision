@@ -75,10 +75,11 @@ export function topAt(spec, x) {
 
 export function interiorCamera(bodyType) {
   const s = BODY_SPECS[bodyType] || BODY_SPECS.sport;
-  const eyeY = s.belt + (s.roof - s.belt) * 0.62;
-  const x = s.frontSeats.x + 0.05;
+  const eyeY = s.belt + (s.roof - s.belt) * 0.7;
+  const x = s.frontSeats.x - 0.08;
   return {
     position: [x, eyeY, -0.36],
-    target: [x + 0.4, eyeY - 0.05, -0.34],
+    target: [x + 0.5, eyeY - 0.08, -0.3],
+    fov: 72,
   };
 }

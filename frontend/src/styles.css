@@ -153,6 +153,7 @@ textarea {
 }
 
 .app--full .main {
+  flex: 0 0 auto;
   height: calc(100dvh - var(--header-h));
   overflow: hidden;
 }
@@ -791,6 +792,7 @@ textarea {
 .configurator {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: minmax(0, 1fr);
   height: 100%;
 }
 
@@ -1184,6 +1186,7 @@ textarea {
   }
   .configurator {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
     height: auto;
   }
   .configurator__stage {
